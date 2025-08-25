@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      const div = (
+        <div>
+          <button>Click me</button>
+          <button>No, Click me</button>
+          <p>Don't click any of them</p>
+        </div>
+      );
+      function App(props){
+        console.log(props);
+        <>
+          {
+            console.log(()=>{
+              console.log(45);
+              console.log(34)
+            })
+          }
+        </>
+      }
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App name="sayed" age="89" onClick={console.log(90)} />);
+    </script>
+  </body>
+</html>
