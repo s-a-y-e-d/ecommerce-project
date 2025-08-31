@@ -1,10 +1,10 @@
 import { NavLink } from 'react-router'
 import './header.css'
 export function Header({ cart }) {
-
+  console.log(cart)
   let totalQuantity = 0;
 
-  cart.map((cartItem) => {
+  cart.forEach((cartItem) => {
     totalQuantity += cartItem.quantity
   })
 
