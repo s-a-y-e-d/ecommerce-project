@@ -18,7 +18,7 @@ function App() {
         setProducts(response.data);
       });
 
-    axios.get('http://localhost:3000/api/cart-items?expand=product')
+    axios.get('/api/cart-items?expand=product')
       .then((response) => {
         setCart(response.data);
       })
