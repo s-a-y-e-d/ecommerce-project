@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
-import { HomePage } from './pages/HomePage'
+import { HomePage } from './pages/homepage/HomePage'
 import { CheckoutPage } from './pages/CheckoutPage'
 import { Routes, Route } from 'react-router'
 import './App.css'
@@ -11,28 +11,33 @@ function App() {
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
 
+  const loadCartData = async () => {
+    let response = await axios.get('/api/cart-items?expand=product');
+    setCart(response.data);
+  }
 
   useEffect(() => {
-    axios.get('/api/products')
-      .then((response) => {
-        setProducts(response.data);
-      });
 
-    axios.get('/api/cart-items?expand=product')
-      .then((response) => {
-        setCart(response.data);
-      })
+    const getProductsData = async () => {
+      let response = await axios.get('/api/products');
+      setProducts(response.data);
+    };
+    getProductsData();
+
+    loadCartData();
+
   }, []);
 
   return (
     <Routes>
-      <Route index element={<HomePage products={products} cart={cart} />} />
-      <Route path="/checkout" element={<CheckoutPage cart={cart}/>} />
+      <Route index element={<HomePage products={products} cart={cart} loadCartData={loadCartData} />} />
+      <Route path="/checkout" element={<CheckoutPage cart={cart} />} />
       <Route path="/orders" element={<OrdersPage cart={cart} />} ></Route>
       <Route path="/tracking" element={<TrackingPage />}></Route>
     </Routes>
 
   )
+  
 }
 
 export default App
