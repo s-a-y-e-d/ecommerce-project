@@ -4,7 +4,11 @@ import { formateMoney } from '../../utilities/money'
 
 
 export function Product({ product, loadCartData }) {
-  const [quantity, setQuantity] = useState('')
+  const [quantity, setQuantity] = useState(1);
+
+  const selectQuantity = (event) => {
+    setQuantity(Number(event.target.value));
+  };
 
   const addToCart = async () => {
     await axios.post('/api/cart-items', {
@@ -14,9 +18,7 @@ export function Product({ product, loadCartData }) {
     await loadCartData();
   };
 
-  const selectQuantity = (event) => {
-    setQuantity(Number(event.target.value));
-  };
+  
 
   return (
     <div className="product-container">

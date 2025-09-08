@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { HomePage } from './pages/homepage/HomePage'
-import { CheckoutPage } from './pages/CheckoutPage'
+import { CheckoutPage } from './pages/checkoutPage/CheckoutPage'
 import { Routes, Route } from 'react-router'
 import './App.css'
 import { OrdersPage } from './pages/OrdersPage'
@@ -31,7 +31,7 @@ function App() {
   return (
     <Routes>
       <Route index element={<HomePage products={products} cart={cart} loadCartData={loadCartData} />} />
-      <Route path="/checkout" element={<CheckoutPage cart={cart} />} />
+      <Route path="/checkout" element={<CheckoutPage cart={cart} loadCartData={loadCartData} />} />
       <Route path="/orders" element={<OrdersPage cart={cart} />} ></Route>
       <Route path="/tracking" element={<TrackingPage />}></Route>
     </Routes>
