@@ -1,6 +1,12 @@
+import { Link } from "react-router"
 import { formateMoney } from "../../utilities/money"
+import axios from "axios"
 
-export function PaymentSummery({ paymentSummery }) {
+export function PaymentSummery({ paymentSummery, loadCartData }) {
+  const addToOrders = async () => {
+    await axios.post('/api/orders');
+    await loadCartData();
+  }
   return (
     <>
       <div className="payment-summary">
@@ -33,9 +39,14 @@ export function PaymentSummery({ paymentSummery }) {
           <div className="payment-summary-money">${formateMoney(paymentSummery.totalCostCents)}</div>
         </div>
 
-        <button className="place-order-button button-primary">
-          Place your order
-        </button>
+        <Link to="/orders">
+          <button className="place-order-button button-primary"
+            onClick={addToOrders}
+          >
+            Place your order
+          </button>
+        </Link>
+
       </div>
     </>
 

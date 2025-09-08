@@ -116,7 +116,7 @@ export function CheckoutPage({ cart, loadCartData }) {
           </div>
 
           {paymentSummery && (
-            <PaymentSummery paymentSummery={paymentSummery}/>
+            <PaymentSummery paymentSummery={paymentSummery} loadCartData={loadCartData}/>
           )}
 
         </div>
