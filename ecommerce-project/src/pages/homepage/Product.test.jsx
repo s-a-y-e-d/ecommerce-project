@@ -1,4 +1,4 @@
-import { it, expect, describe, vi } from 'vitest';
+import { it, expect, describe, vi, beforeEach } from 'vitest';
 import axios from 'axios';
 import { render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event'
@@ -7,8 +7,12 @@ import { Product } from './product'
 vi.mock('axios');
 
 describe('Product', () => {
-  it('displays product correctly', () => {
-    const product = {
+  let product ;
+
+  let loadCartData;
+
+  beforeEach(() => {
+    product = {
       id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
       image: "images/products/athletic-cotton-socks-6-pairs.jpg",
       name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
@@ -20,8 +24,10 @@ describe('Product', () => {
       keywords: ["socks", "sports", "apparel"]
     };
 
-    const loadCartData = vi.fn();
+    loadCartData = vi.fn();
+  })
 
+  it('displays product correctly', () => {
     render(<Product product={product} loadCartData={loadCartData} />);
 
     expect(
@@ -47,19 +53,6 @@ describe('Product', () => {
   });
 
   it('adds a product to the cart', async () => {
-    const product = {
-      id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-      image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-      name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-      rating: {
-        stars: 4.5,
-        count: 87
-      },
-      priceCents: 1090,
-      keywords: ["socks", "sports", "apparel"]
-    };
-
-    const loadCartData = vi.fn();
 
     render(<Product product={product} loadCartData={loadCartData} />);
 
@@ -74,7 +67,7 @@ describe('Product', () => {
         quantity: 1
       }
     );
-    
+
     expect(loadCartData).toHaveBeenCalled();
   });
 
