@@ -1,10 +1,21 @@
-import { Header } from '../../components/Header'
-//import { useState } from 'react'
+import { Header } from '../../components/Header';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import './HomePage.css'
 import { Product } from './product';
 
-export function HomePage({products, cart, loadCartData}) {
+export function HomePage({ cart, loadCartData }) {
+  const [products, setProducts] = useState([]);
   
+  useEffect(() => {
+
+    const getProductsData = async () => {
+      let response = await axios.get('/api/products');
+      setProducts(response.data);
+    };
+    getProductsData();
+  }, []);
+
   return (
     
     <>

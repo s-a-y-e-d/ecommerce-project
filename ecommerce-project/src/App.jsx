@@ -8,7 +8,7 @@ import { OrdersPage } from './pages/OrdersPage'
 import { TrackingPage } from './pages/TrackingPage'
 
 function App() {
-  const [products, setProducts] = useState([]);
+  
   const [cart, setCart] = useState([]);
 
   const loadCartData = async () => {
@@ -17,20 +17,12 @@ function App() {
   }
 
   useEffect(() => {
-
-    const getProductsData = async () => {
-      let response = await axios.get('/api/products');
-      setProducts(response.data);
-    };
-    getProductsData();
-
     loadCartData();
-
   }, []);
 
   return (
     <Routes>
-      <Route index element={<HomePage products={products} cart={cart} loadCartData={loadCartData} />} />
+      <Route index element={<HomePage cart={cart} loadCartData={loadCartData} />} />
       <Route path="/checkout" element={<CheckoutPage cart={cart} loadCartData={loadCartData} />} />
       <Route path="/orders" element={<OrdersPage cart={cart} />} ></Route>
       <Route path="/tracking" element={<TrackingPage />}></Route>
