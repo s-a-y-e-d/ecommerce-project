@@ -20,9 +20,11 @@ function App() {
     loadCartData();
   }, []);
 
+  const nums = {nums:6};
+
   return (
     <Routes>
-      <Route index element={<HomePage cart={cart} loadCartData={loadCartData} />} />
+      <Route index element={<HomePage cart={cart} loadCartData={loadCartData}  nums={nums}/>} />
       <Route path="/checkout" element={<CheckoutPage cart={cart} loadCartData={loadCartData} />} />
       <Route path="/orders" element={<OrdersPage cart={cart} />} ></Route>
       <Route path="/tracking" element={<TrackingPage />}></Route>

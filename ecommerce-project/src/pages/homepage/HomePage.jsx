@@ -4,7 +4,9 @@ import axios from 'axios';
 import './HomePage.css'
 import { Product } from './product';
 
-export function HomePage({ cart, loadCartData }) {
+export function HomePage({ cart, loadCartData, nums }) {
+  const {id} = nums;
+  console.log(id);
   const [products, setProducts] = useState([]);
   
   useEffect(() => {
