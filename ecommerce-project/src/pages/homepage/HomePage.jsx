@@ -4,8 +4,10 @@ import axios from 'axios';
 import './HomePage.css'
 import { Product } from './product';
 
+
 export function HomePage({ cart, loadCartData }) {
   let num = 1;
+
   const [products, setProducts] = useState([]);
   
   useEffect(() => {
