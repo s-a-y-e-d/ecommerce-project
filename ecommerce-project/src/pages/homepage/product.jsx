@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { formateMoney } from '../../utilities/money'
 
 
-export function Product({ product, loadCartData }) {
+export function Product({ product, loadCartData, num }) {
   const [quantity, setQuantity] = useState(1);
 
   const selectQuantity = (event) => {
@@ -16,6 +16,8 @@ export function Product({ product, loadCartData }) {
       quantity
     });
     await loadCartData();
+    num=num+1;
+    console.log(num)
   };
 
   
